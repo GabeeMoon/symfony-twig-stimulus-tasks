@@ -20,7 +20,9 @@ h1{font-size:64px;margin:0 0 8px;line-height:1.05}
 .card{background:var(--surface);border:2px solid var(--line);border-radius:20px}
 .create{display:flex;gap:14px;align-items:flex-start;padding:22px;margin-bottom:22px;flex-wrap:wrap}
 .field{display:flex;flex-direction:column;gap:6px}
-.field.grow{flex:1 1 320px}
+.field.grow{flex:1 1 280px}
+.create .field:nth-child(2){flex:0 1 200px}
+.create .field:nth-child(3){flex:0 1 165px}
 input,select{background:var(--surface-2);border:2px solid var(--line);color:var(--text);
   border-radius:14px;outline:0;font:inherit;font-size:24px;padding:14px 16px;width:100%}
 input:focus,select:focus{border-color:var(--accent)}

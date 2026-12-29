@@ -67,10 +67,12 @@ class TaskController extends AbstractController
 
         if (TurboBundle::STREAM_FORMAT === $request->getPreferredFormat()) {
             $freshForm = $this->createForm(TaskType::class, new Task())->createView();
+            $counts = $this->tasks->counts();
             return (new TurboStreamResponse())
-                ->prepend('task-items', $this->renderView('task/_row.html.twig', ['task' => $task]))
-                ->replace('counters', $this->renderView('task/_counters.html.twig', ['counts' => $this->tasks->counts()]))
-                ->replace('task-form', $this->renderView('task/_form.html.twig', ['form' => $freshForm]));
+                ->prepend('#task-items', $this->renderView('task/_row.html.twig', ['task' => $task]))
+                ->replace('#counters', $this->renderView('task/_counters.html.twig', ['counts' => $counts]))
+                ->update('#shown-count', $counts['total'].' shown')
+                ->replace('#task-form', $this->renderView('task/_form.html.twig', ['form' => $freshForm]));
         }
 
         return $this->redirectToRoute('task_index');
@@ -93,8 +95,8 @@ class TaskController extends AbstractController
 
         if (TurboBundle::STREAM_FORMAT === $request->getPreferredFormat()) {
             return (new TurboStreamResponse())
-                ->replace('task_'.$task->getId(), $this->renderView('task/_row.html.twig', ['task' => $task]))
-                ->replace('counters', $this->renderView('task/_counters.html.twig', ['counts' => $this->tasks->counts()]));
+                ->replace('#task_'.$task->getId(), $this->renderView('task/_row.html.twig', ['task' => $task]))
+                ->replace('#counters', $this->renderView('task/_counters.html.twig', ['counts' => $this->tasks->counts()]));
         }
 
         return $this->redirectToRoute('task_index');
@@ -110,7 +112,7 @@ class TaskController extends AbstractController
             $this->em->flush();
             if (TurboBundle::STREAM_FORMAT === $request->getPreferredFormat()) {
                 return (new TurboStreamResponse())
-                    ->replace('task_'.$task->getId(), $this->renderView('task/_row.html.twig', ['task' => $task]));
+                    ->replace('#task_'.$task->getId(), $this->renderView('task/_row.html.twig', ['task' => $task]));
             }
             return $this->redirectToRoute('task_index');
         }
@@ -130,9 +132,11 @@ class TaskController extends AbstractController
         $this->em->flush();
 
         if (TurboBundle::STREAM_FORMAT === $request->getPreferredFormat()) {
+            $counts = $this->tasks->counts();
             return (new TurboStreamResponse())
-                ->remove('task_'.$id)
-                ->replace('counters', $this->renderView('task/_counters.html.twig', ['counts' => $this->tasks->counts()]));
+                ->remove('#task_'.$id)
+                ->replace('#counters', $this->renderView('task/_counters.html.twig', ['counts' => $counts]))
+                ->update('#shown-count', $counts['total'].' shown');
         }
 
         return $this->redirectToRoute('task_index');

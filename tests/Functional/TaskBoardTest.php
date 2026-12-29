@@ -86,11 +86,12 @@ class TaskBoardTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Content-Type', 'text/vnd.turbo-stream.html; charset=UTF-8');
         $html = $this->client->getResponse()->getContent();
-        self::assertStringContainsString('<turbo-stream action="prepend" targets="task-items">', $html);
+        self::assertStringContainsString('<turbo-stream action="prepend" targets="#task-items">', $html);
         self::assertStringContainsString('Ship Twig and Stimulus demo', $html);
-        self::assertStringContainsString('<turbo-stream action="replace" targets="counters">', $html);
+        self::assertStringContainsString('<turbo-stream action="replace" targets="#counters">', $html);
         self::assertStringContainsString('data-counter="total">4<', $html);
         self::assertStringContainsString('data-counter="open">3<', $html);
+        self::assertStringContainsString('targets="#shown-count"', $html);
         self::assertSame(4, $this->taskCount());
     }
 
@@ -114,7 +115,7 @@ class TaskBoardTest extends WebTestCase
         $this->client->request('POST', '/tasks/'.$task->getId().'/toggle', ['_token' => $token], [], ['HTTP_ACCEPT' => 'text/vnd.turbo-stream.html']);
         self::assertResponseIsSuccessful();
         $html = $this->client->getResponse()->getContent();
-        self::assertStringContainsString('action="replace" targets="task_'.$task->getId().'"', $html);
+        self::assertStringContainsString('action="replace" targets="#task_'.$task->getId().'"', $html);
         self::assertStringContainsString('data-counter="open">1<', $html);
         self::assertStringContainsString('data-counter="done">2<', $html);
         $this->em->clear();
@@ -161,7 +162,7 @@ class TaskBoardTest extends WebTestCase
         $this->client->request('POST', '/tasks/'.$task->getId().'/delete', ['_token' => $token], [], ['HTTP_ACCEPT' => 'text/vnd.turbo-stream.html']);
         self::assertResponseIsSuccessful();
         $html = $this->client->getResponse()->getContent();
-        self::assertStringContainsString('<turbo-stream action="remove" targets="task_'.$task->getId().'">', $html);
+        self::assertStringContainsString('<turbo-stream action="remove" targets="#task_'.$task->getId().'">', $html);
         self::assertStringContainsString('data-counter="total">2<', $html);
         self::assertSame(2, $this->taskCount());
     }

@@ -57,7 +57,7 @@ add a valid one (row + counters update), complete it, edit it inline, delete it.
 php vendor/bin/phpunit
 ```
 
-10 functional tests, 56 assertions, against a real database: index with
+10 functional tests, 57 assertions, against a real database: index with
 counters and Stimulus wiring, live-search frame fragment, status filter,
 create (redirect and Turbo Stream), 422 inline validation, toggle with
 streamed counters, CSRF rejection, inline edit (valid + invalid) and delete.
