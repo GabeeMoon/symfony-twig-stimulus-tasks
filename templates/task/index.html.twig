@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<main class="wrap">
+    <header>
+        <p class="stack">SYMFONY 7 · TWIG · STIMULUS · TURBO</p>
+        <h1>Task Board</h1>
+        <p class="sub">Server-rendered HTML. Live search, inline edit and counters — no SPA, no full reloads.</p>
+    </header>
+
+    {% include 'task/_counters.html.twig' with {counts: counts} only %}
+
+    {% include 'task/_form.html.twig' with {form: form} only %}
+
+    <form class="searchbar" method="get" action="{{ path('task_index') }}"
+          data-controller="search" data-turbo-frame="task-list">
+        <input type="search" name="q" value="{{ q }}" placeholder="Search title or project…"
+               autocomplete="off" data-search-target="input" data-action="input->search#queue" aria-label="Search tasks">
+        <input type="hidden" name="status" value="{{ status }}" data-search-target="status">
+        <div class="chips" role="group" aria-label="Filter by status">
+            {% for value, label in {all: 'All', open: 'Open', done: 'Done'} %}
+                <button type="button" class="chip{{ status == value ? ' on' : '' }}"
+                        data-search-target="chip" data-status="{{ value }}"
+                        data-action="search#filter">{{ label }}</button>
+            {% endfor %}
+        </div>
+    </form>
+
+    {% include 'task/_list.html.twig' with {tasks: tasks, q: q, status: status} only %}
+
+    <footer>Twig renders. Stimulus enhances. Turbo swaps the HTML.</footer>
+</main>
+{% endblock %}

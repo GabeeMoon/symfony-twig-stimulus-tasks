@@ -1,0 +1,16 @@
+<turbo-frame id="task_{{ task.id }}">
+    {{ form_start(form, {action: path('task_edit', {id: task.id}), method: 'POST', attr: {class: 'card row editing'}}) }}
+        <div class="field grow">
+            {{ form_widget(form.title, {attr: {class: form.title.vars.errors|length ? 'bad' : '', autofocus: true}}) }}
+            {% for error in form.title.vars.errors %}<p class="msg-err">{{ error.message }}</p>{% endfor %}
+        </div>
+        <div class="field">
+            {{ form_widget(form.project, {attr: {class: form.project.vars.errors|length ? 'bad' : ''}}) }}
+            {% for error in form.project.vars.errors %}<p class="msg-err">{{ error.message }}</p>{% endfor %}
+        </div>
+        <div class="field">{{ form_widget(form.priority) }}</div>
+        <button type="submit" class="btn-accent">Save</button>
+        <a class="btn-ghost" href="{{ path('task_row', {id: task.id}) }}" data-turbo-frame="task_{{ task.id }}">Cancel</a>
+        {{ form_rest(form) }}
+    {{ form_end(form, {render_rest: false}) }}
+</turbo-frame>

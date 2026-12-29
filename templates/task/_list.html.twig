@@ -1,0 +1,10 @@
+<turbo-frame id="task-list">
+    <p class="shown">{{ tasks|length }} shown{% if q %} for “{{ q }}”{% endif %}{% if status != 'all' %} · {{ status }}{% endif %}</p>
+    <div id="task-items">
+        {% for task in tasks %}
+            {% include 'task/_row.html.twig' with {task: task} only %}
+        {% else %}
+            <p class="empty">No tasks match. Clear the search or add one above.</p>
+        {% endfor %}
+    </div>
+</turbo-frame>

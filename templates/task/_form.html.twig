@@ -1,0 +1,21 @@
+<turbo-frame id="task-form">
+    {{ form_start(form, {action: path('task_create'), method: 'POST', attr: {class: 'card create', 'data-controller': 'char-counter'}}) }}
+        <div class="field grow">
+            {{ form_widget(form.title, {attr: {'data-char-counter-target': 'input', 'data-action': 'input->char-counter#update', class: form.title.vars.errors|length ? 'bad' : ''}}) }}
+            <div class="field-meta">
+                {% for error in form.title.vars.errors %}<p class="msg-err">{{ error.message }}</p>{% endfor %}
+                <span class="char-count" data-char-counter-target="count">0 / 80</span>
+            </div>
+        </div>
+        <div class="field">
+            {{ form_widget(form.project, {attr: {class: form.project.vars.errors|length ? 'bad' : ''}}) }}
+            {% for error in form.project.vars.errors %}<p class="msg-err">{{ error.message }}</p>{% endfor %}
+        </div>
+        <div class="field">
+            {{ form_widget(form.priority) }}
+            {% for error in form.priority.vars.errors %}<p class="msg-err">{{ error.message }}</p>{% endfor %}
+        </div>
+        <button type="submit" class="btn-accent" id="add-task">Add task</button>
+        {{ form_rest(form) }}
+    {{ form_end(form, {render_rest: false}) }}
+</turbo-frame>
