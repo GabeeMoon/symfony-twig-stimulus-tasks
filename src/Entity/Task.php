@@ -54,11 +54,16 @@ class Task
 
     public function toggle(): void
     {
-        $this->done = !$this->done;
-        $this->completedAt = $this->done ? new \DateTimeImmutable() : null;
+        $this->setDone(!$this->done);
     }
+
     public function setDone(bool $done): static
     {
+        if ($done === $this->done) {
+            // Idempotent: re-applying the current state (seed, import, retry)
+            // must not move completedAt, which records the first completion.
+            return $this;
+        }
         $this->done = $done;
         $this->completedAt = $done ? new \DateTimeImmutable() : null;
         return $this;
